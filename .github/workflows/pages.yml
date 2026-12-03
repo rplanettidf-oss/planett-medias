@@ -35,6 +35,12 @@ jobs:
           fi
           echo "70a126f3f2760562fb9bd9d28e26eb11  bienveillance-planett.mp4" | md5sum -c
           ls -la bienveillance-planett.mp4
+          if [ ! -f ca-te-lustrera-ep2-vitre-v4.mp4 ]; then
+            cat parts-ep2/part_* > /tmp/video-ep2.b64
+            base64 -d /tmp/video-ep2.b64 > ca-te-lustrera-ep2-vitre-v4.mp4
+          fi
+          echo "e536588b2c939b9d431fe289257a94d0  ca-te-lustrera-ep2-vitre-v4.mp4" | md5sum -c
+          ls -la ca-te-lustrera-ep2-vitre-v4.mp4
 
       - name: Commit the mp4 if missing from the repo
         run: |
@@ -48,6 +54,10 @@ jobs:
           fi
           if ! git ls-files --error-unmatch bienveillance-planett.mp4 >/dev/null 2>&1; then
             git add bienveillance-planett.mp4
+            CHANGED=1
+          fi
+          if ! git ls-files --error-unmatch ca-te-lustrera-ep2-vitre-v4.mp4 >/dev/null 2>&1; then
+            git add ca-te-lustrera-ep2-vitre-v4.mp4
             CHANGED=1
           fi
           if [ "$CHANGED" -eq 0 ]; then
